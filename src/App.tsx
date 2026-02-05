@@ -1,35 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useRef } from 'react';
+import { ParamEditor, type Model, type Param, type ParamEditorRef } from './components/ParamsEditor.tsx';
 
 function App() {
-  const [count, setCount] = useState(0)
+    const editorRef = useRef<ParamEditorRef>(null);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    const params: Param[] = [
+        { id: 1, name: 'Назначение', type: 'string' },
+        { id: 2, name: 'Длина', type: 'string' },
+    ];
+
+    const initialModel: Model = {
+        paramValues: [
+            { paramId: 1, value: 'повседневное' },
+            { paramId: 2, value: 'макси' },
+        ],
+    };
+
+    const handleSave = () => {
+        if (editorRef.current) {
+            const model = editorRef.current.getModel();
+            console.log('Сохраненная модель:', model);
+        }
+    };
+
+    return (
+        <div>
+            <ParamEditor
+                ref={editorRef}
+                params={params}
+                model={initialModel}
+            />
+
+            <button onClick={handleSave} style={{ marginLeft: '16px' }}>
+                Сохранить модель
+            </button>
+        </div>
+    );
 }
 
-export default App
+export default App;

@@ -1,0 +1,33 @@
+.params-editor {
+    padding: 16px;
+}
+
+.params-editor__container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.param-input {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    align-items: center;
+}
+
+.param-input__label {
+    cursor: pointer;
+    margin-right: 16px;
+}
+
+.param-input__input {
+    padding: 8px 12px;
+    border-radius: 16px;
+    outline: none;
+    border: 1px solid #ccc;
+}
+
+.param-input__input:focus {
+    border-color: #646cff;
+    transition: border-color ease-in-out 0.25s;
+}
